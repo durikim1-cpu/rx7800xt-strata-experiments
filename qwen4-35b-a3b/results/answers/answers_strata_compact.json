@@ -1,0 +1,56 @@
+[
+  {
+    "id": "math",
+    "answer": "## 풀이\n\n**설정:** 사과 1개 = a원, 배 1개 = p원\n\n- 3a + 2p = 4,700\n- 5a + p = 5,100\n\n** elimination (배 제거):**\n\n두 번째 식을 2배하면 → 10a + 2p = 10,200\n\n첫 번째 식과 빼면 → (10a + 2p) − (3a + 2p) = 10,200 − 4,700\n\n**7a = 5,500 → a = 5,500/7 ≈ 785.7원**\n\n배 가격: p = 5,100 − 5a = 5,100 − 27,500/7 = **8,200/7 ≈ 1,171.4원**\n\n## 검증\n\n- 3 × 5,500/7 + 2 × 8,200/7 = 16,500/7 + 16,400/7 = 32,900/7 = 4,700 ✔\n- 5 × 5,500/7 + 8,200/7 = 27,500/7 + 8,200/7 = 35,700/7 = 5,100 ✔\n\n## 결론\n\n| | 정답 | 원(정수) |\n|---|---|---|\n| 사과 1개 | 5,500/7원 | 약 786원 |\n| 배 1개 | 8,200/7원 | 약 1,171원 |\n\n**참고:** 이 문제는 정수 답이 나오지 않습니다(7로 나눈 값). 만약 문제의 원金额为 4,900원·5,100원 등으로 설정된다면 정수 답이 나올 수 있습니다. (예: 3a+2p=4,900, 5a+p=5,100 → 7a=5,200 → a=742.5… 역시 정수 아님.) 문제의 금액을 다시 확인해 보시는 좋겠습니다.",
+    "reasoning_chars": 2046,
+    "completion_tokens": 1421,
+    "gen_tok_s": 55.9,
+    "prompt_tok_s": 342.4,
+    "wall_s": 25.7
+  },
+  {
+    "id": "logic",
+    "answer": "## 답: B가 진실을 말하는 사람이다\n\n### 설정\n세 사람 중 **정확히 한 명**만 진실을 말하고, 나머지 두 명은 거짓말쟁이입니다.\n\n---\n\n### Case 1: A가 진실说谎者(진실 말하기 사람)이라 가정\n\nA가 진실 → B와 C는 모두 거짓말쟁이\n\n- A의 말 \"B는 거짓말쟁이다\" → **참**, 조건과 일치 ✓\n- B의 말 \"C는 거짓말쟁이다\" → B는 거짓말쟁이므로 이 말은 **거짓**이어야 함\n- 그런데 C는 실제로 거짓말쟁이입니다 → B의 말이 참이 되어버림 ✗\n\n**모순 발생 → A는 진실说谎자가 아니다.**\n\n---\n\n### Case 2: B가 진실说谎자(진실 말하기 사람)이라 가정\n\nB가 진실 → A와 C는 모두 거짓말쟁이\n\n- A의 말 \"B는 거짓말쟁이다\" → A는 거짓말쟁이므로 **거짓**이어야 함 → B는 거짓말쟁이가 아님 ✓ (B는 진실 말하기 사람과 일치)\n- B의 말 \"C는 거짓말쟁이다\" → B는 진실하므로 **참**이어야 함 → C는 거짓말쟁이 ✓ (일치)\n- C의 말 \"A와 B 둘 다 거짓말쟁이다\" → C는 거짓말쟁이므로 **거짓**이어야 함 → \"둘 다\"가 아님 ✓ (A는 거짓말쟁이, B는 진실 말하기 사람이므로确实 한 명만 거짓말이 아님 → 일치)\n\n**모순 없음 → 모든 조건이 완벽하게 일치.**\n\n---\n\n### Case 3: C가 진실说谎자(진실 말하기 사람)이라 가정\n\nC가 진실 → A와 B는 모두 거짓말쟁이\n\n- A의 말 \"B는 거짓말쟁이다\" → A는 거짓말쟁이므로 **거짓**이어야 함 → B는 거짓말쟁이가 아님\n- 그런데 B는 실제로 거짓말쟁이입니다 → 모순 ✗\n\n**모순 발생 → C는 진실说谎자가 아니다.**\n\n---\n\n### 결론\n\n| 사람 | 말 | 판정 |\n|---|---|---|\n| A | \"B는 거짓말쟁이다\" | **거짓** (A는 거짓말쟁이) |\n| B | \"C는 거짓말쟁이다\" | **참** (B는 진실 말하기 사람) |\n| C | \"A와 B 둘 다 거짓말쟁이다\" | **거짓** (B는 진실 말하기 사람이므로 \"둘 다\"가 성립하지 않음) |\n\n**B가 진실을 말하는 사람이며, A와 C는 거짓말쟁이입니다.**\n\n핵심 포인트는 C의 말입니다. C가 \"A와 B 둘 다\"라고 claim할 때, B가 진실 말하기 사람이라면 이 claim은 자동으로 거짓이 됩니다 — 그래서 Case 2가 유일하게 모순 없이 성립하는 시나리오입니다.",
+    "reasoning_chars": 1325,
+    "completion_tokens": 1079,
+    "gen_tok_s": 55.7,
+    "prompt_tok_s": 360.1,
+    "wall_s": 19.6
+  },
+  {
+    "id": "code",
+    "answer": "## 핵심 아이디어: 중앙 확장(expand-around-center)\n\n회문은 \"중앙을 기준으로 양쪽으로 확장\"하는 성격을利用了합니다. 문자열의 모든 가능한 중심(단일 문자 중심, 두 문자 사이 중심)에 대해 양쪽으로 확장하며, 가장 긴 회문을 추적합니다.\n\n- **시간 복잡도**: 각 중심에서 확장하는 총 작업은 O(n)이고, 중심은 2n개 → **O(n²)** 이하\n- **공간 복잡도**: **O(1)** (추가 저장 공간 없음)\n\n```python\ndef longest_palindromic_substring(s: str) -> str:\n    \"\"\"문자열에서 가장 긴 회문( palindrome ) 부분 문자열을 반환.\n\n    시간 복잡도: O(n^2), 공간 복잡도: O(1)\n    \"\"\"\n    if not s:\n        return \"\"\n\n    best_start = 0\n    best_len = 1\n\n    # 2n개의 중심: i는 \"문자 중심\", i와 i+1 사이는 \"두 문자 중심\"\n    for i in range(len(s)):\n        # 1) 문자 중심 확장\n        left, right = i, i\n        while left >= 0 and right < len(s) and s[left] == s[right]:\n            left -= 1\n            right += 1\n        # 회문이 확장된 후, left는 회문 시작, right는 회문 끝+1\n        if right - left > 2:  # 회문 길이가 2 이상이면 갱신\n            if right - left - 2 > best_len:\n                best_start = left + 1\n                best_len = right - left - 2\n\n        # 2) 두 문자 사이 중심 확장\n        left, right = i, i + 1\n        while left >= 0 and right < len(s) and s[left] == s[right]:\n            left -= 1\n            right += 1\n        if right - left > 2:\n            if right - left - 2 > best_len:\n                best_start = left + 1\n                best_len = right - left - 2\n\n    return s[best_start:best_start + best_len]\n```\n\n## 예시 입력과 출력\n\n```python\nprint(longest_palindromic_substring(\"baba\"))      # \"baba\"\nprint(longest_palindromic_substring(\"babad\"))     # \"bab\"\nprint(longest_palindromic_substring(\"abcba\"))     # \"abcba\"\n```\n\n| 입력 | 출력 | 비고 |\n|------|------|------|\n| `\"baba\"` | `\"baba\"` | 전체 문자열이 회문 |\n| `\"babad\"` | `\"bab\"` | `\"aba\"`도 길이 3 회문이지만, 알고리즘이 첫 발견(문자 중심 i=1)을 우선 추적 |\n| `\"abcba\"` | `\"abcba\"` | 전체 문자열이 회문 |\n\n## 참고: Manacher 알고리즘(O(n) 버전)\n\n위 코드는 O(n²) 요구를 만족합니다. 더 빠르게(선형 시간)가 필요하면 **Manacher 알고리즘**을 사용할 수 있습니다. Manacher는 회문 길이를 저장해 재사용하므로 O(n)입니다. 다만 \"O(n² 이하\"를 원한다면 위 중앙 확장 코드가 적절합니다.",
+    "reasoning_chars": 13461,
+    "completion_tokens": 5245,
+    "gen_tok_s": 62.2,
+    "prompt_tok_s": 172.2,
+    "wall_s": 84.4
+  },
+  {
+    "id": "korean_writing",
+    "answer": "오버레이 오차는 Wafer에서 두 개 layer(예: gate와 metal contact)이 정aligned로 쌓을 때, 상하 layer의 pattern이 의도한 위치보다偏移되는 거리를 말한 것입니다. 예를 들어 contact가 gate의 정aligned 위치보다偏移되면, contact가 다른 region에 contact되어, short/open이 발생할 수 있습니다. 오버레이가 커지면 전류 경로가 잘못 연결되어, 소자 성능 저하와 수율 감소가 발생합니다. 그래서 layer-to-layer 정합 tolerance는 nm-level로 관리되며, process engineer는 overlay를 측정하고 보정(예: alignment mark 보정, layer별 offset 보정)하여 수율과 성능을 유지합니다.",
+    "reasoning_chars": 1066,
+    "completion_tokens": 498,
+    "gen_tok_s": 54.4,
+    "prompt_tok_s": 302.3,
+    "wall_s": 9.4
+  },
+  {
+    "id": "instruction",
+    "answer": "1. 따뜻한 물 자주 마세요\n2. 실내 온도 20도 유지\n3. 하루 30분 운동 유지",
+    "reasoning_chars": 771,
+    "completion_tokens": 343,
+    "gen_tok_s": 54.4,
+    "prompt_tok_s": 357.8,
+    "wall_s": 6.6
+  },
+  {
+    "id": "knowledge",
+    "answer": "## TCP vs UDP 비교표\n\n| 항목 | TCP | UDP |\n|---|---|---|\n| 연결 방식 | 연결 지향(connection-oriented) — 3-way handshake로 연결 수립 후 데이터 전송 | 비연결(connectionless) — handshake 없이 바로 전송 |\n| 신뢰성 | acknowledged + retransmission으로 데이터 손실/복 corruption을 보 guarantees | best-effort — 손실 시 재전송 없음,丢弃 시 그냥丢弃 |\n| 순서 보장 | 순서 보장(out-of-order → reorder) | 순서 미보장 — 도착 순서 무관 |\n| 데이터 단위 | byte stream (경계 없음, \"continuous stream\") | datagram (8~64KB 단위, 경계 명확) |\n| 헤더 크기 | 최소 20 bytes (options 포함 시 40~60) | 8 bytes (고정) |\n| 흐름 제어(flow control) | 있음 — sliding window, receiver buffer 조절 | 없음 |\n|拥塞 제어(congestion control) | 있음 (cwnd, slow start 등) | 없음 |\n| 지연/속도 | 높음 (ack, retransmit, handshake 오버헤드) | 낮음 (오버헤드 적음, 실시간성 유리) |\n| 상태 관리 | 연결 상태 유지 (seq, ack, window 등) | 무상태(stateless) |\n| Typical overhead | 높음 | 낮음 |\n\n---\n\n## TCP에 어울리는 실제 사용 예 (2개)\n\n**1. 웹 브라우징 / HTTP 요청 (HTTP/1.1, HTTP/2)**\n- 브라우저가 서버와 TCP 연결을 수립한 뒤 HTML·이미지·JS를 요청합니다.\n- HTTP 응답은 \"정확히 전달되어야 하는\" 데이터입니다. 페이지가 깨지거나 일부가丢失되면 화면이损坏되므로, TCP의 재전송·순서 보장이 필수적입니다.\n- (참고: HTTP/3는 QUIC으로 UDP 기반이지만, QUIC이 TCP와同等한 reliability를 추가한 형태입니다.)\n\n**2. SSH 원격 제어 / DB 쿼리 / FTP 파일 전송**\n- SSH 세션은 명령·출력 전체를 순서대로·손실 없이 전달해야 합니다.\n- DB 쿼리나 FTP는 \"데이터 전체가 intact해야\" 성립하는场景입니다. TCP의 byte stream + ack机制가 적합합니다.\n\n---\n\n## UDP에 어울리는 실제 사용 예 (2개)\n\n**1. DNS 조회 (UDP 53)**\n- DNS는 \"query → response\"가 1회성·짧은数据包입니다.\n- Handshake·재전송 오버헤드가 있으면 latency가增加되므로, UDP의 비연결·저오버헤드가 유리합니다.\n- (단, response가 512 bytes를 초과하면 TCP로 전환됩니다 — EDNS/ traditional limit.)\n\n**2. 실시간 게임 / VoIP·Video streaming (RTP)**\n- 온라인 게임·VoIP·스트리밍은 \"최신 데이터가 중요\"합니다.\n-丢 1패킷이 30초 전의旧 데이터보다 \"지금 순간의 상태\"가 중요합니다. 재전송으로 지연이增加되면体验가 deteriorate되므로, UDP의 best-effort·저지연이 적합합니다.\n- (RTP는 UDP之上에서 sequence number로 순서·손실을监控하는 application-level机制를 사용합니다.)\n\n---\n\n### 요약 한 줄\n- **TCP**: \"정확성·순서·안정성\"이 필요한场景 (HTTP, SSH, DB, FTP)\n- **UDP**: \"속도·저지연·최신성\"이 필요한场景 (DNS, 게임, VoIP/스트리밍)",
+    "reasoning_chars": 1182,
+    "completion_tokens": 1118,
+    "gen_tok_s": 53.1,
+    "prompt_tok_s": 254.6,
+    "wall_s": 21.2
+  }
+]

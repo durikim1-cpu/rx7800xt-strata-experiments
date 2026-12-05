@@ -1,5 +1,8 @@
 # Strata on an RX 7800 XT (Windows): 60K-token prompt, first token in 41 s instead of 137 s
 
+> **New (2026-12-05): [Qwen4-35B-A3B on the same PC](qwen4-35b-a3b/)** - llama.cpp vs Strata with the same GGUF
+> (Strata about 2x faster), and how to fix a community GGUF so Strata accepts it.
+
 Personal experiment notes: running [Strata](https://github.com/Niko1221/Strata) with Qwen3.8-Flash-Next on one AMD
 gaming PC (RX 7800 XT 16 GB, Ryzen 5 9600X, 64 GB DDR5, **Windows 11**, HIP), and making it faster without new
 hardware or a different model. Not an official Strata result.

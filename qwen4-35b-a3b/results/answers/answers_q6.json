@@ -1,0 +1,56 @@
+[
+  {
+    "id": "math",
+    "answer": "## 문제 설정\n\n사과 1개의 가격을 **a원**, 배 1개의 가격을 **p원**이라고 하면\n\n- ① 3a + 2p = 4,700\n- ② 5a + p = 5,100\n\n## 풀이 (소거법)\n\n**②를 2배** 하면 배의 개수를 ①과 맞추할 수 있습니다.\n\n- ③ 10a + 2p = 10,200\n\n**③ − ①**\n\n- (10a − 3a) = 10,200 − 4,700\n- 7a = 5,500\n- **a = 5500/7 ≈ 785.7원**\n\n**②에 대입**\n\n- p = 5,100 − 5 × (5500/7) = (35,700 − 27,500)/7\n- **p = 8200/7 ≈ 1,171.4원**\n\n## 검산\n\n3 × 785.71 + 2 × 1,171.43 = 2,357.14 + 2,342.86 = 4,700 ✔\n\n## 참고 (숫자 확인 필요)\n\n결과가 원 단위로 떨어지지 않습니다. 문제 숫자에 오타가 있을 가능성이 있는데, 만약 첫 번째 조건이 **4,600원**이라면\n\n- 7a = 10,200 − 4,600 = 5,600 → **사과 800원**\n- p = 5,100 − 4,000 = **배 1,100원**\n\n(검산: 3×800 + 2×1,100 = 2,400 + 2,200 = 4,600 ✔) 로 깔끔하게 떨어집니다. 주신 숫자가 맞다면 위 분수 답(사과 약 786원, 배 약 1,171원)이 정답입니다.",
+    "reasoning_chars": 2097,
+    "completion_tokens": 1565,
+    "gen_tok_s": 26.03588834126404,
+    "prompt_tok_s": 29.05268531549314,
+    "wall_s": 63.0
+  },
+  {
+    "id": "logic",
+    "answer": "## 결론: **B가 진실을 말합니다.**\n\n## 풀이: 한 명씩 가설을 세우고 검증하기\n\n주어진 조건: **세 사람 중 진실을 말하는 사람은 정확히 한 명**이고, 나머지 두 명은 거짓말쟁이입니다.\n\n### 가설 1) A가 진실을 말한다면?\n- A의 발언이 참 → **B는 거짓말쟁이** (일관됨)\n- B는 거짓말쟁이므로 B의 발언 \"C가 거짓말쟁이다\"는 **거짓** → **C는 진실을 말하는 사람**\n- 그러면 A와 C가 둘 다 진실 → \"한 명만 진실\"이라는 조건과 **모순** ❌\n\n### 가설 2) C가 진실을 말한다면?\n- C의 발언이 참 → **A와 B 둘 다 거짓말쟁이**\n- 그런데 A가 거짓말쟁이므로 A의 발언 \"B가 거짓말쟁이다\"는 **거짓** → **B는 진실을 말하는 사람**\n- B가 거짓말쟁이라 되어 있던 것과 **모순** ❌\n\n### 가설 3) B가 진실을 말한다면?\n- B의 발언이 참 → **C는 거짓말쟁이**\n- A는 거짓말쟁이여야 하므로, A의 발언 \"B가 거짓말쟁이다\"는 **거짓** → B는 거짓말쟁이가 아님 = **B는 진실** ✓ (일관됨)\n- C의 발언 \"A와 B 둘 다 거짓말쟁이다\"는 **거짓**이어야 함 → 실제로 B가 진실이므로 이 명제는 거짓 ✓ (일관됨)\n- 진실하는 사람은 B **한 명뿐** ✓\n\n**모든 조건이 모순 없이 성립합니다.**\n\n## 검증표\n\n| 사람 | 발언 | 참/거짓 | 판정 |\n|---|---|---|---|\n| A | \"B는 거짓말쟁이\" | 거짓 (B는 진실) | 거짓말쟁이 ✓ |\n| B | \"C는 거짓말쟁이\" | 참 (C는 거짓말쟁이) | **진실** ✓ |\n| C | \"A와 B 둘 다 거짓말쟁이\" | 거짓 (B가 진실) | 거짓말쟁이 ✓ |\n\n## 참고\n재미있는 점은, \"한 명만 진실\"이라는 조건을 **일부러 빼더라도** 답은 여전히 B라는 것입니다. 8가지 모든 참/거짓 조합을 대입해 보면 위 경우 하나만 모순 없이 남습니다. 즉 이 퍼즐은 조건이 없어도 **자기지시적 구조(B의 진실성이 C의 거짓됨을 확정하고,それが A의 거짓됨을 확정하는 연쇄)** 에 의해 해가 유일하게 결정됩니다.",
+    "reasoning_chars": 2030,
+    "completion_tokens": 1189,
+    "gen_tok_s": 24.92601505531309,
+    "prompt_tok_s": 67.95478741477338,
+    "wall_s": 48.7
+  },
+  {
+    "id": "code",
+    "answer": "# 가장 긴 회문 부분 문자열 (Expand Around Center, O(n²))\n\n가장 실용적인 접근법은 **모든 중심(center)에서 양쪽으로 확장**하는 방법입니다.\n홀수 길이 회문은 문자 하나, 짝수 길이 회문은 두 문자를 중심으로 보고 바깥으로 퍼져나갑니다.\n\n```python\ndef longest_palindrome(s: str) -> str:\n    \"\"\"\n    s에서 가장 긴 회문 부분 문자열을 반환한다.\n    - 시간복잡도: O(n^2)  (사실상 평균 O(n))\n    - 공간복잡도: O(1)\n    - 회문이 여러 개면 가장 먼저(왼쪽부터) 발견된 것을 반환\n    \"\"\"\n    if not s:\n        return \"\"\n\n    n = len(s)\n    best_start, best_len = 0, 1\n\n    for center in range(n):\n        # (시작, 끝) 초기 쌍: 홀수 길이 / 짝수 길이\n        for lo, hi in ((center, center), (center, center + 1)):\n            while lo >= 0 and hi < n and s[lo] == s[hi]:\n                lo -= 1\n                hi += 1\n            # while을 탈출했으므로 한 칸 되돌리기\n            lo += 1\n            hi -= 1\n            length = hi - lo + 1\n            if length > best_len:\n                best_start, best_len = lo, length\n\n    return s[best_start:best_start + best_len]\n```\n\n### 동작 원리\n- `center`를 0 ~ n-1까지 돌면서 각 위치를 중심으로 확장\n- 확장 중 `s[lo] == s[hi]`인 동안만 안쪽으로 유지되므로 **항상 회문 상태**만 검사\n- 짝수 쌍 `(center, center+1)`은 회문이 없을 때 길이가 0이 되어 자동으로 무효화됨\n\n---\n\n## 예시 입력 3개와 출력\n\n```python\ntests = [\"babad\", \"cbbd\", \"forgeeksskeegfor\"]\nfor t in tests:\n    print(f\"{t!r:22} -> {longest_palindrome(t)!r}\")\n```\n\n| 입력 | 출력 | 설명 |\n|---|---|---|\n| `\"babad\"` | `\"bab\"` | `\"aba\"`도 길이 3으로 동일하지만, 먼저 발견된 `\"bab\"` 반환 |\n| `\"cbbd\"` | `\"bb\"` | 짝수 길이 회문 (중심: 인덱스 1,2) |\n| `\"forgeeksskeegfor\"` | `\"geeksskeeg\"` | 길이 10 |\n\n실행 결과:\n```\n'babad'                -> 'bab'\n'cbbd'                 -> 'bb'\n'forgeeksskeegfor'     -> 'geeksskeeg'\n```\n\n### 엣지 케이스\n```python\nlongest_palindrome(\"\")        # \"\"      (빈 문자열)\nlongest_palindrome(\"a\")       # \"a\"     (한 글자)\nlongest_palindrome(\"abcdef\")  # \"a\"     (회문 없으면 첫 글자)\n```\n\n---\n\n## 참고 1: 모든 최장 회문을 받고 싶다면\n\n```python\ndef all_longest_palindromes(s: str) -> list[str]:\n    if not s:\n        return []\n    n, best = len(s), []\n    for center in range(n):\n        for lo, hi in ((center, center), (center, center + 1)):\n            while lo >= 0 and hi < n and s[lo] == s[hi]:\n                lo, hi = lo - 1, hi + 1\n            lo, hi = lo + 1, hi - 1\n            length = hi - lo + 1\n            if length > 1:\n                sub = s[lo:hi + 1]\n                if not best or length > len(best[0]):\n                    best = [sub]\n                elif length == len(best[0]) and sub not in best:\n                    best.append(sub)\n    return best or [s[0]]\n\nprint(all_longest_palindromes(\"babad\"))  # ['bab', 'aba']\n```\n\n## 참고 2: O(n)이 필요하면 Manacher 알고리즘\n\n```python\ndef longest_palindrome_linear(s: str) -> str:\n    if not s:\n        return \"\"\n    t = \"^#\" + \"#\".join(s) + \"#$\"   # 경계哨 + 홀/짝 통일\n    n = len(t)\n    p = [0] * n\n    center = right = 0\n    for i in range(1, n - 1):\n        if i < right:\n            p[i] = min(right - i, p[2 * center - i])\n        while t[i + 1 + p[i]] == t[i - 1 - p[i]]:\n            p[i] += 1\n        if i + p[i] > right:\n            center, right = i, i + p[i]\n    max_len = max(p[1:-1])\n    idx = p.index(max_len)\n    start = (idx - max_len) // 2\n    return s[start:start + max_len]\n\nprint(longest_palindrome_linear(\"babad\"))  # 'bab'\n```\n\n> **정리**: DP 방식은 O(n²) 시간 + O(n²) 공간, 위 중심 확장 방식은 O(n²) 시간 + **O(1) 공간**이라 실전에서 가장 권장됩니다.",
+    "reasoning_chars": 7429,
+    "completion_tokens": 4233,
+    "gen_tok_s": 23.887197653595344,
+    "prompt_tok_s": 44.252612879722975,
+    "wall_s": 178.5
+  },
+  {
+    "id": "korean_writing",
+    "answer": "신입 여러분, 오버레이 오차란 웨이퍼에 회로를 그릴 때 **이전 층의 패턴과 이번 층의 패턴이 어긋난 정도**를 말하는 거예요. 반도체는 한 번에 회로를 다 만들지 않고 수십 층을 겹쳐 쌓는 데, 매번 빛으로 패턴을 옮길 때마다 아주 미세하게 어긋날 수 있죠. 이 어긋남이 수십 nm만 넘어가도 아래층 회로와 연결되는 접점이나 배선이 제자리에 안 닿아서 **단락이나 단선**이 생기고, 결국 불량(수율)이 크게 떨어집니다. 그래서 우리는 노광 장비마다 어긋난 양을 미리 측정하고 보정값을 넣어주면서, 매 공정마다 계측해서 규격 안에 드는지 계속 확인해요. 즉 오버레이 관리는 \"층과 층을 제자리에 붙이는 일\"이라서, 여기서 실수하면 앞뒤 모든 공정이 헛되는 가장 기초적인 부분입니다.",
+    "reasoning_chars": 619,
+    "completion_tokens": 348,
+    "gen_tok_s": 21.306813820815222,
+    "prompt_tok_s": 39.94264901312532,
+    "wall_s": 17.6
+  },
+  {
+    "id": "instruction",
+    "answer": "1. 따뜻한 옷으로 보온하기\n2. 물 자주 마시기\n3. 실내 환기와 손 씻기",
+    "reasoning_chars": 490,
+    "completion_tokens": 239,
+    "gen_tok_s": 21.362644077794855,
+    "prompt_tok_s": 53.70944265711355,
+    "wall_s": 12.5
+  },
+  {
+    "id": "knowledge",
+    "answer": "## TCP vs UDP 비교\n\n| 구분 | TCP (Transmission Control Protocol) | UDP (User Datagram Protocol) |\n|---|---|---|\n| **연결 방식** | 연결 지향 (3-way handshake로 세션 수립) | 비연결 지향 (상대방 확인 없이 바로 전송) |\n| **신뢰성** | 보장 — 재전송, 손실 패킷 복구, 중복 제거 | 미보장 — 잃어버려도 재전송하지 않음 |\n| **순서 보장** | 보장 (시퀀스 번호로 재조립) | 미보장 (도착한 순서대로 전달) |\n| **데이터 단위** | 바이트 스트림 (경계 없음) | 데이터그램 (메시지 단위, 경계 유지) |\n| **흐름/혼잡 제어** | 있음 (슬라이딩 윈도우, 혼잡 회피) | 없음 (애플리케이션이 직접 제어) |\n| **오류 검출** | 체크섬 (필수) | 체크섬 (IPv4에선 선택, IPv6에선 필수) |\n| **헤더 크기** | 20바이트 (최대 60) | 8바이트 |\n| **전송 형태** | 1:1 (unicast 중심) | 1:1, 1:N, 1:ALL (broadcast/multicast 가능) |\n| **지연 시간** | 상대적으로 큼 (핸드셰이크, 재전송 대기) | 작고 일정함 (지터가 적음) |\n| **Head-of-line 차단** | 발생 (앞 패킷 손실 시 뒤 데이터도 대기) | 발생하지 않음 |\n| **적합한 상황** | \"하나도 틀리면 안 되고, 약간 늦어도 됨\" | \"빠르고 일정해야 하고, 일부 손실은 감당 가능\" |\n\n---\n\n## TCP가 어울리는 실제 예\n\n**1. HTTPS 웹 브라우징**\nHTML·CSS·JS·이미지 파일은 한 바이트라도 틀어지면 페이지가 깨지거나 보안에 문제가 생깁니다. TCP의 순서 보장과 재전송으로 \"완전히 동일한 데이터\"를 받을 수 있으므로, 약간의 지연보다 무결성이 중요한 이 상황에 적합합니다.\n\n**2. 이메일 전송 (SMTP/IMAP) 및 파일 전송 (FTP/SFTP)**\n수신 메일이나 1GB 파일에서 일부 패킷이 누락되면 메시지 전체나 파일이 손상됩니다. 전송 중 단절이 발생해도 TCP가 재전송으로 복구하므로, 대량 데이터를 정확히 옮겨야 하는 작업에 필수적입니다.\n\n---\n\n## UDP가 어울리는 실제 예\n\n**1. 실시간 화상회의 / 라이브 스트리밍 (Zoom, WebRTC, Twitch)**\n2초 전에 들어온 프레임은 이미 의미가 없습니다. 재전송을 기다리면 오히려 대화가 어색해지므로, 일부 영상이 깨지거나 소리가 뚝 끊기는 것보다 **일관된 낮은 지연**이 훨씬 중요합니다. 애플리케이션이 필요하면 자체적으로 손실 은닉(FEC)이나 보정을 수행합니다.\n\n**2. 온라인 게임 / DNS 조회**\nFPS 게임은 50ms마다 플레이어 위치를 갱신합니다. 30ms 늦게 도착한 내 위치 정보는 무의미하므로, 최신 상태만 빠르게 받는 UDP가 유리합니다. DNS도 similarly — 512바이트 이하의 짧은 질의·응답을 재전송 대기 없이 즉답으로 받아야 페이지 로딩 전체가 빨라집니다.\n\n---\n\n### 참고: 두 방식의 장점을 섞는 흐름\n최근에는 UDP 위에 신뢰성·혼잡 제어를 직접 구현하는 방식이 주류가 되고 있습니다.\n- **QUIC / HTTP-3 (Chrome, YouTube, Cloudflare)**: UDP를 사용하지만 TLS 1.3·재전송·스트림 제어를 내장, TCP의 Head-of-line 차단 문제를 해결\n- **RTP over UDP**: 실시간 미디어 전송용 표준 프로토콜\n\n즉 \"UDP가 빠르고 TCP가 안전하다\"는 기본 구분 위에, 실제 서비스는 필요에 따라 두 특성을 조합해 설계합니다.",
+    "reasoning_chars": 940,
+    "completion_tokens": 1110,
+    "gen_tok_s": 20.101864066337384,
+    "prompt_tok_s": 79.93663205168266,
+    "wall_s": 55.6
+  }
+]

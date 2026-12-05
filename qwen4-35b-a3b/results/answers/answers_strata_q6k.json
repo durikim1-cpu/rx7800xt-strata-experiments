@@ -1,0 +1,56 @@
+[
+  {
+    "id": "math",
+    "answer": "## 풀이\n\n사과 1개의 가격을 **a**, 배 1개의 가격을 **p**라 하면\n\n- ① 3a + 2p = 4,700\n- ② 5a + p = 5,100\n\n**②를 2배** 하면: 10a + 2p = 10,200\n\n여기서 **①을 빼면** (배 소거)\n\n- 7a = 5,500 → **a = 5500/7 ≈ 785.7원**\n- p = 5,100 − 5a = 8,200/7 ≈ **1,171.4원**\n\n검산: 3(5500/7) + 2(8200/7) = 32,900/7 = 4,700 ✓\n\n## 참고\n\n결과가 원 단위로 떨어지지 않습니다. 혹시 첫 번째 조건이 **4,600원**이 의도였다면:\n\n- 10a + 2p = 10,200, 3a + 2p = 4,600 → 7a = 5,600 → **사과 800원**\n- 배 = 5,100 − 5×800 = **1,100원**\n\n이렇게 깔끔하게 떨어지므로 문제 숫자 확인해 보시길 권합니다.",
+    "reasoning_chars": 1558,
+    "completion_tokens": 1120,
+    "gen_tok_s": 56.9,
+    "prompt_tok_s": 85.4,
+    "wall_s": 20.7
+  },
+  {
+    "id": "logic",
+    "answer": "## 결론: **B가 진실을 말합니다.**\n\n---\n\n### 풀이 방법: 한 명씩 가설을 세우고 모순 찾기\n\n문제의 조건은 **\"세 사람 중 단 한 명만 진실을 말하고, 나머지 두 명은 거짓말\"** 입니다.\n\n---\n\n### 가설 1️⃣: A가 진실을 말한다\n\n- A의 발언이 참 → **B는 거짓말쟁이**\n- B는 거짓말쟁이므로 B의 발언(\"C가 거짓말쟁이\")은 **거짓** → **C는 진실을 말하는 사람**\n- 그러면 A와 C가 둘 다 진실을 말하게 됨 → ❌ **\"한 명만 진실\"이라는 조건에 모순**\n\n**→ A는 거짓말쟁이**\n\n---\n\n### 가설 2️⃣: C가 진실을 말한다\n\n- C의 발언이 참 → **A와 B 둘 다 거짓말쟁이**\n- 그런데 A가 거짓말쟁이므로 A의 발언(\"B는 거짓말쟁이\")은 **거짓** → **B는 진실을 말하는 사람**\n- B가 진실이라는 결론이 \"B는 거짓말쟁이\"라는 전제와 충돌 → ❌ **모순**\n\n**→ C는 거짓말쟁이**\n\n---\n\n### 가설 3️⃣: B가 진실을 말한다 ✅\n\n- B의 발언이 참 → **C는 거짓말쟁이**\n- 조건상 A도 거짓말쟁이\n- 검증해 봅시다:\n  - **A(거짓말쟁이)**: \"B는 거짓말쟁이\" → 실제로 B는 진실이므로 이 발언은 **거짓** ✔️\n  - **B(진실)**: \"C는 거짓말쟁이\" → 실제로 C는 거짓말쟁이므로 이 발언은 **참** ✔️\n  - **C(거짓말쟁이)**: \"A와 B 둘 다 거짓말쟁이\" → A는 거짓말쟁이지만 B는 진실이므로, 이 'AND' 명제는 **거짓** ✔️\n\n**모순이 전혀 없고, 진실을 말하는 사람은 B 단 한 명입니다.**\n\n---\n\n### 정리\n\n| 사람 | 발언 | 참/거짓 | 판정 |\n|---|---|---|---|\n| A | \"B는 거짓말쟁이\" | 거짓 | 거짓말쟁이 |\n| B | \"C는 거짓말쟁이\" | **참** | **진실 말하는 사람** |\n| C | \"A와 B 둘 다 거짓말쟁이\" | 거짓 | 거짓말쟁이 |\n\n**핵심 포인트:** C의 발언은 \"A와 B **둘 다**\"라는 접속(AND) 명제이기 때문에, 둘 중 하나만 거짓말쟁이라도 전체는 거짓이 됩니다. B가 진실이라는 사실 하나만으로 C의 발언이 자동으로 무너지기 때문에, C는 반드시 거짓말쟁이여야 하고 결과적으로 진실한 사람은 B가 됩니다.",
+    "reasoning_chars": 1327,
+    "completion_tokens": 1017,
+    "gen_tok_s": 54.9,
+    "prompt_tok_s": 92.7,
+    "wall_s": 19.4
+  },
+  {
+    "id": "code",
+    "answer": "## 핵심 아이디어: 중심 확장(Expand Around Center)\n\n회문은 **중심**을 기준으로 좌우가 대칭입니다. 중심은 문자 하나(홀수 길이 회문) 또는 두 문자 사이(짝수 길이 회문)의 **n\\*2 = 2n개** 가능성이 있고, 각 중심에서 양쪽으로 확장하면 됩니다.\n\n- 시간: `2n`개 중심 × 최대 `O(n)` 확장 = **O(n²)**\n- 공간: **O(1)** (추가 자료구조 불필요)\n\n---\n\n## 코드\n\n```python\ndef longest_palindrome(s: str) -> str:\n    \"\"\"\n    문자열 s에서 가장 긴 회문 부분 문자열을 반환한다.\n    (동일한 길이가 여러 개면 가장 먼저 등장하는 것을 반환)\n\n    시간 복잡도: O(n^2)\n    공간 복잡도: O(1)\n    \"\"\"\n    if not s:\n        return \"\"\n\n    def expand(left: int, right: int) -> tuple[int, int]:\n        \"\"\"(left, right)에서 안팎으로 확장하며 회문의 (시작 인덱스, 길이)를 반환\"\"\"\n        while left >= 0 and right < len(s) and s[left] == s[right]:\n            left -= 1\n            right += 1\n        return left + 1, right - left\n\n    best_start, best_len = 0, 1\n\n    for i in range(len(s)):\n        for left, right in ((i, i), (i, i + 1)):   # 홀수 중심 / 짝수 중심\n            start, length = expand(left, right)\n            if length > best_len:                  # 더 길 때만 갱신\n                best_start, best_len = start, length\n\n    return s[best_start:best_start + best_len]\n\n\ndef longest_palindrome_with_index(s: str) -> tuple[str, int, int]:\n    \"\"\"(부분문자열, 시작 인덱스, 끝 인덱스[포함])를 반환하는 버전\"\"\"\n    if not s:\n        return \"\", -1, -1\n    best_start, best_len = 0, 1\n    for i in range(len(s)):\n        for l, r in ((i, i), (i, i + 1)):\n            while l >= 0 and r < len(s) and s[l] == s[r]:\n                l -= 1\n                r += 1\n            length = r - l - 1\n            if length > best_len:\n                best_start, best_len = l + 1, length\n    return s[best_start:best_start + best_len], best_start, best_start + best_len - 1\n\n\nif __name__ == \"__main__\":\n    examples = [\"babad\", \"cbbd\", \"forgeeksskeegfor\", \"a\", \"\"]\n    for e in examples:\n        print(f\"입력: {e!r:20} → 출력: {longest_palindrome(e)!r}\")\n```\n\n---\n\n## 예시 입력 3개와 출력\n\n| # | 입력 | 출력 | 설명 |\n|---|------|------|------|\n| 1 | `\"babad\"` | `\"bab\"` | `\"aba\"`도 길이 3으로 동일하지만 먼저 발견된 `\"bab\"` 반환 |\n| 2 | `\"cbbd\"` | `\"bb\"` | 짝수 길이 회문(중심 두 문자) 케이스 |\n| 3 | `\"forgeeksskeegfor\"` | `\"geeksskeeg\"` | 길이 10 |\n\n실행 결과:\n\n```\n입력: 'babad'              → 출력: 'bab'\n입력: 'cbbd'               → 출력: 'bb'\n입력: 'forgeeksskeegfor'   → 출력: 'geeksskeeg'\n입력: 'a'                  → 출력: 'a'\n입력: ''                   → 출력: ''\n```\n\n인덱스까지 필요한 경우:\n\n```python\n>>> longest_palindrome_with_index(\"forgeeksskeegfor\")\n('geeksskeeg', 3, 12)\n```\n\n---\n\n## 복잡도 메모\n\n- **최악 시간 O(n²)**: `\"aaaa...a\"`처럼 모든 중심에서 끝까지 확장되는 입력.\n- **최선 시간 O(n)**: 회문 길이가 짧은 무작위 문자열.\n- DP 방식(`dp[i][j] = (s[i]==s[j]) and dp[i+1][j-1]`)도同样是 O(n²)이지만 **O(n²) 공간**이 필요하므로, 이 문제에서는 중심 확장이 우월합니다.\n\n---\n\n## (보너스) O(n)이 필요할 때 — Manacher 알고리즘\n\n```python\ndef longest_palindrome_linear(s: str) -> str:\n    \"\"\"Manacher 알고리즘: 시간 O(n), 공간 O(n)\"\"\"\n    if not s:\n        return \"\"\n    t = \"^#\" + \"#\".join(s) + \"#$\"   # 경계哨 + 홀짝 통일\n    n = len(t)\n    p = [0] * n\n    center = right = 0\n\n    for i in range(1, n - 1):\n        mirror = 2 * center - i\n        if i < right:\n            p[i] = min(right - i, p[mirror])\n        while t[i + 1 + p[i]] == t[i - 1 - p[i]]:   # ^, $哨로 경계 검사 생략 가능\n            p[i] += 1\n        if i + p[i] > right:\n            center, right = i, i + p[i]\n\n    max_len = max(p[1:n - 1])\n    idx = p.index(max_len, 1, n - 1)\n    start = (idx - max_len) // 2\n    return s[start:start + max_len]\n\n\n>>> longest_palindrome_linear(\"forgeeksskeegfor\")\n'geeksskeeg'\n```\n\n실전에서는 입력 길이가 수만 이하라면 중심 확장이 충분히 빠르고 코드가 단순하므로 이쪽을 권장합니다.",
+    "reasoning_chars": 5046,
+    "completion_tokens": 3357,
+    "gen_tok_s": 53.8,
+    "prompt_tok_s": 73.8,
+    "wall_s": 63.4
+  },
+  {
+    "id": "korean_writing",
+    "answer": "**오버레이(overlay) 오차란?**\n\n반도체는 여러 층(레이어)의 회로 패턴을 쌓아 만드는 건데, 위 층의 패턴을 아랫층.pattern 위에 정확히 \"찍어야\" 합니다. 이 때 의도한 위치에서 실제 패턴이 얼마나 어긋났는지를 **오버레이 오차**라고 하며, 나노미터(nm) 단위로 측정합니다.\n\n요즘 공정은 선폭이 수십 nm级别이라 오차가 몇 nm만 나와도下层 배선과 위층의 콘택트·비아(구멍)가 안 이어지거나, 반대로 붙어 단락(short)이 생깁니다. 결국 전기 특성이 나빠지거나 칩이 아예 동작하지 않아 **수율(yield)이 떨어지는** 직결 문제입니다.\n\n그래서 노광·식각 단계마다 오차를 측정하고 보정하는 게 엔지니어의 가장 기본적이고 중요한 일 중 하나입니다.",
+    "reasoning_chars": 617,
+    "completion_tokens": 340,
+    "gen_tok_s": 46.0,
+    "prompt_tok_s": 108.5,
+    "wall_s": 8.0
+  },
+  {
+    "id": "instruction",
+    "answer": "1. 따뜻한 옷으로 보온하기\n2. 미지근한 물 자주 마시기\n3. 실내 습도 50도 유지하기",
+    "reasoning_chars": 473,
+    "completion_tokens": 254,
+    "gen_tok_s": 53.2,
+    "prompt_tok_s": 88.4,
+    "wall_s": 5.7
+  },
+  {
+    "id": "knowledge",
+    "answer": "## TCP vs UDP 비교\n\n| 구분 | TCP (Transmission Control Protocol) | UDP (User Datagram Protocol) |\n|---|---|---|\n| **연결 방식** | 연결 지향 (3-way handshake로 세션 수립) | 비연결 지향 (수신 준비 확인 없음) |\n| **신뢰성** | 보장 — 재전송, 손실·중복·오류 패킷 복구 | 미보장 — 잃어버리면 그냥 버려짐 |\n| **순서 보장** | 보장 (시퀀스 번호로 재조립) | 미보장 (도착 순서대로 전달) |\n| **흐름/혼잡 제어** | 있음 (슬라이딩 윈도우, 혼잡 회피 → 느려짐) | 없음 (앱이 직접 구현해야 함) |\n| **데이터 단위** | 바이트 스트림 (경계 없음) | 데이터그램 (명확한 메시지 경계) |\n| **헤더 크기** | 20~60바이트 | 8바이트 (고정) |\n| **통신 형태** | 1:1 (연결당 하나의 소켓 쌍) | 1:1, 1:N, N:N (브로드캐스트/멀티캐스트 가능) |\n| **오류 검출** | 체크섬 (강제, 검증 실패 시 폐기) | 체크섬 (선택 사항) |\n| **지연 시간** | 상대적으로 크고 변동적 | 낮고 예측 가능 |\n| **전송 속도** | 상대적 (혼잡 시 자동 조절) | 네트워크가 허용하는 만큼 빠르게 |\n\n---\n\n## TCP가 어울리는 예\n\n**1. 웹 브라우징 (HTTP/HTTPS)**\nHTML·JS·이미지 파일은 단 1바이트라도 누락되면 페이지가 깨지거나 스크립트 오류가 납니다. 재전송으로 완전한 데이터를 보장하는 TCP가 적합합니다. (단, 최근에는 이 지연을 줄이려고 HTTP/3가 UDP 기반 QUIC으로 넘어가는 추세입니다.)\n\n**2. 파일 전송 (FTP, SFTP) 및 이메일 (SMTP/IMAP)**\n압축 파일이나 실행 파일은 일부 패킷이 손실되면 복구가 불가능합니다. 또한 이메일은 순서가 뒤바뀌면 본문이 어색해지므로, 순서 보장과 신뢰성 모두 필요한 TCP를 씁니다.\n\n---\n\n## UDP가 어울리는 예\n\n**1. 실시간 화상회의·스트리밍 (Zoom, WebRTC, IPTV)**\n실시간 통신에서 \"늦게 도착한 데이터\"는 이미 쓸모가 없습니다. 손실된 프레임 하나를 기다리며 재전송하는 것보다, 다음 화면을 계속 보여주는 것이 사용자에게 더 낫습니다. 그래서 손실된 패킷은 그냥 버리고 넘어갑니다.\n\n**2. 온라인 게임 / DNS 조회**\n- **FPS·격투 게임**: 위치 갱신은 0.1초마다 오갑니다. 오래된 좌표를 재전송받아도 의미가 없으니, 낮은 지연이 최우선입니다.\n- **DNS**: 질의·응답이 보통 1개의 패킷으로 끝나므로 3-way handshake 오버헤드가 오히려 손해입니다. (512바이트 초과 시에만 TCP로 폴백)\n\n---\n\n### 한 줄 정리\n> **\"하나도 잃으면 안 되고, 약간 늦어도 괜찮다\" → TCP**\n> **\"약간 잃어도 되고, 늦으면 의미 없다\" → UDP**",
+    "reasoning_chars": 898,
+    "completion_tokens": 973,
+    "gen_tok_s": 50.4,
+    "prompt_tok_s": 95.5,
+    "wall_s": 19.8
+  }
+]
