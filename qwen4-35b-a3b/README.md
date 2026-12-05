@@ -92,7 +92,7 @@ int8 KV, cache hit 71.3% in the agent session for all three.
   and pointed out the likely typo; the 27B gave the fraction too.
 - Logic puzzle: all runs answered B.
 - Instruction prompt: llama.cpp Q4, Strata Q4 and Strata Q6 all wrote "keep indoor humidity at 50 degrees" (wrong unit).
-- Chinese fragments inside Korean answers: llama.cpp Q4 1, llama.cpp Q6 1, Strata Q4 1, Strata Q6 5, Strata Compact
+- Chinese fragments inside the Korean answers (all six answers together): llama.cpp Q4 1, llama.cpp Q6 1, Strata Q4 1, Strata Q6 5 (2 in the writing answer, 3 in the code answer), Strata Compact
   many (it also mixed English words into Korean sentences).
 - Code prompt: the 27B used all 6,000 tokens thinking and gave no answer; all Qwen4 runs answered.
 
