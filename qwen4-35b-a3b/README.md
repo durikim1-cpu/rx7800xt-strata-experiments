@@ -4,6 +4,8 @@ Personal experiment notes, same PC as the rest of this repository: RX 7800 XT 16
 64 GB DDR5, NVMe, Windows 11, AMD driver 32.0.32029.2010. Not an official Strata or Qwen result, and no accuracy
 claim beyond the six prompts shown here.
 
+**Follow-up (2026-12-06):** decode tuning to 95 tok/s (Windows memory settings, expert-only q5_K file, MTP drafter): [decode-speed-2026-12-06](decode-speed-2026-12-06/README.md).
+
 **Short version:** the same quantized file ran about **twice as fast in Strata as in llama.cpp** on this PC, but the
 community GGUF first had to be fixed in 10–11 tensors before Strata would load it.
 

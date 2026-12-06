@@ -1,5 +1,7 @@
 # Strata on an RX 7800 XT (Windows): 60K-token prompt, first token in 41 s instead of 137 s
 
+> **New (2026-12-06): [Qwen4-35B-A3B decode 46 → 95 tok/s](qwen4-35b-a3b/decode-speed-2026-12-06/)** - Windows memory settings, expert-only q5_K file, MTP drafter
+>
 > **New (2026-12-05): [Qwen4-35B-A3B on the same PC](qwen4-35b-a3b/)** - llama.cpp vs Strata with the same GGUF
 > (Strata about 2x faster), and how to fix a community GGUF so Strata accepts it.
 
